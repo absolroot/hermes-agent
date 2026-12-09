@@ -92,6 +92,15 @@ const COPY: Record<BundledLocale, RedesignNavigationCopy> = {
     about: 'حول والتحديثات',
     agentSettings: 'إعدادات الوكيل',
     agentSettingsDescription: 'النموذج والأمان والذاكرة والمزيد، لكل وكيل'
+  },
+  ko: {
+    accountPlan: '계정 및 플랜',
+    models: '모델',
+    gateways: '기기',
+    sessions: '채팅 및 기록',
+    about: '정보 및 업데이트',
+    agentSettings: '에이전트 설정',
+    agentSettingsDescription: '에이전트별 모델, 안전성, 기억 및 기타 설정'
   }
 }
 

@@ -84,6 +84,15 @@ const copy = {
     openInNewWindow: 'فتح الوكيل في نافذة جديدة',
     copyPath: 'نسخ مسار مجلد الوكيل',
     defaultUnavailable: 'تعيين وكيل افتراضي غير متاح لهذا الجهاز في هذا التطبيق.'
+  },
+  ko: {
+    disconnectedTitle: '{name} 연결이 끊겼습니다',
+    disconnectedHelp: '다시 연결할 때까지 해당 채널에서 보낸 메시지는 이 에이전트에 전달되지 않습니다.',
+    duplicate: '에이전트 복제',
+    setDefault: '기본 에이전트로 설정',
+    openInNewWindow: '새 창에서 에이전트 열기',
+    copyPath: '에이전트 폴더 경로 복사',
+    defaultUnavailable: '이 기기에서 이 앱에서는 기본 에이전트를 설정할 수 없습니다.'
   }
 } satisfies Record<BundledLocale, Record<string, string>>
 

@@ -71,6 +71,13 @@ const copy = {
     resetOrder: 'إعادة تعيين الترتيب',
     reorderInstructions:
       'لنقل هذا العنصر، اضغط على مسافة أو Enter. استخدم مفاتيح الأسهم لنقله، ومسافة أو Enter لإفلاته، أو Escape للإلغاء.'
+  },
+  ko: {
+    collapse: '상태 바 접기',
+    open: '상태 바 펼치기',
+    resetOrder: '순서 초기화',
+    reorderInstructions:
+      '이 항목을 이동하려면 Space 또는 Enter를 누르세요. 화살표 키로 이동하고, Space 또는 Enter로 놓으며, Escape로 취소하세요.'
   }
 } satisfies Record<BundledLocale, StatusBarCopy>
 

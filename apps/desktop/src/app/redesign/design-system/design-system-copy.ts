@@ -271,8 +271,7 @@ const ja: DesignSystemCopy = {
   notShown: '表示していないもの',
   notShownIntro: 'このページで描画していない src/components/ui のファイルとその理由。',
   contentSystem: 'コンテンツシステム',
-  contentSystemIntro:
-    'セクション、行、通知、使用量の行が同じテキストの端、1つの書体、2つのサイズを共有する仕組み。',
+  contentSystemIntro: 'セクション、行、通知、使用量の行が同じテキストの端、1つの書体、2つのサイズを共有する仕組み。',
   stillToUnify: '統一が残っている箇所',
   stillToUnifyIntro: '実装がまだ言語と異なる箇所です。一覧は DESIGN.md が管理しています。'
 }
@@ -458,13 +457,69 @@ const ar: DesignSystemCopy = {
   notShown: 'غير معروضة',
   notShownIntro: 'ملفات src/components/ui التي لا تعرضها هذه الصفحة، وسبب ذلك.',
   contentSystem: 'نظام المحتوى',
-  contentSystemIntro:
-    'كيف يتشارك القسم وصفوفه وإشعاره وصف الاستخدام حافة نص واحدة وعائلة خط واحدة وحجمين.',
+  contentSystemIntro: 'كيف يتشارك القسم وصفوفه وإشعاره وصف الاستخدام حافة نص واحدة وعائلة خط واحدة وحجمين.',
   stillToUnify: 'ما زال بحاجة إلى توحيد',
   stillToUnifyIntro: 'حيث ما زال التنفيذ يختلف عن اللغة، وفق DESIGN.md الذي يحتفظ بالقائمة.'
 }
 
-const COPY: Record<BundledLocale, DesignSystemCopy> = { en, fr, de, es, ja, zh, 'zh-hant': zhHant, ru, ar }
+const COPY: Record<BundledLocale, DesignSystemCopy> = {
+  en,
+  fr,
+  de,
+  es,
+  ja,
+  zh,
+  'zh-hant': zhHant,
+  ru,
+  ar,
+  ko: {
+    title: '디자인 시스템',
+    description:
+      '배포 코드로부터 추출된 토큰과 기본 요소로 구성된 리디자인의 근간입니다. Figma가 방향을 제시하고,이 페이지와 토큰, DESIGN.md가 기준이 됩니다.',
+    contents: '목차',
+    preview: '미리보기',
+    previewNote: '이 항목들은 외관 설정을 변경합니다.',
+    mode: '모드',
+    light: '밝게',
+    dark: '어둡게',
+    accent: '강조색',
+    tokens: '토큰',
+    tokensIntro:
+      'src/app/redesign/tokens에 있는 모든 토큰은 CSS에서 읽혀지며, 현재 테마에서 값을 해결합니다. 이름을 선택하여 복사하세요.',
+    tokenCount: count => `${count} ${count === 1 ? 'token' : 'tokens'}`,
+    families: {
+      raw: '기본 요소',
+      color: '색상',
+      type: '유형',
+      space: '공간 및 레이아웃',
+      shape: '형상',
+      motion: '움직임',
+      layers: '레이어',
+      bridge: '브릿지',
+      sidebar: '채팅 사이드바',
+      tailwind: '유틸리티'
+    },
+    copyName: name => `${name} 복사`,
+    components: '컴포넌트',
+    componentsIntro: 'src/components/ui와 페이지 프레임의 기본 요소가 변형 및 상태별로 실시간으로 렌더링됩니다.',
+    groups: {
+      actions: '동작',
+      inputs: '입력',
+      overlays: '오버레이',
+      feedback: '피드백',
+      layout: '레이아웃',
+      text: '텍스트',
+      icons: '아이콘'
+    },
+    notShown: '표시 안됨',
+    notShownIntro: 'src/components/ui에 있는 파일.이 페이지가 렌더링되지 않는 이유.',
+    contentSystem: '콘텐츠 시스템',
+    contentSystemIntro:
+      '섹션, 그 행들, 알림과 사용 행이 하나의 텍스트 가장자리, 하나의 패밀리, 두 가지 크기를 공유하는 방식.',
+    stillToUnify: '아직 통합되지 않음',
+    stillToUnifyIntro: '구현이 DESIGN.md에서 정한 언어와 다른 부분들.이 목록의 소유자는 DESIGN.md 입니다.'
+  }
+}
 
 export function designSystemCopy(locale: string): DesignSystemCopy {
   return COPY[isBundledLocale(locale) ? locale : 'en']

@@ -184,7 +184,33 @@ const ar: ChatItemsCopy = {
   close: 'إغلاق'
 }
 
-const COPY: Record<BundledLocale, ChatItemsCopy> = { en, fr, de, es, ja, zh, 'zh-hant': zhHant, ru, ar }
+const COPY: Record<BundledLocale, ChatItemsCopy> = {
+  en,
+  fr,
+  de,
+  es,
+  ja,
+  zh,
+  'zh-hant': zhHant,
+  ru,
+  ar,
+  ko: {
+    pane: '항목',
+    tabs: { all: '전체', artifacts: '라이브러리', files: '파일', web: '웹' },
+    tabsLabel: '채팅 항목',
+    seeAll: section => `전체 보기 ${section}`,
+    seeAllShort: '모두 보기',
+    artifactsIntro: '이 채팅에서 생성된 페이지, 그래픽 및 긴 코드. 동일한 항목의 새 버전은 하나의 카드에 유지됩니다.',
+    madeForYou: '귀하를 위해 생성됨',
+    allItems: '모든 항목',
+    itemsButton: count => `${count} ${count === 1 ? 'item' : 'items'}`,
+    emptyTitle: '여기에는 아직 항목이 없습니다',
+    emptyDescription: '에이전트가 생성하거나 이 채팅에서 찾은 페이지, 파일 및 링크가 여기에 표시됩니다.',
+    noChat: '생성된 내용을 보려면 채팅을 여세요.',
+    version: version => `v${version}`,
+    close: '닫기'
+  }
+}
 
 export function chatItemsCopy(locale: string): ChatItemsCopy {
   return COPY[isBundledLocale(locale) ? locale : 'en']

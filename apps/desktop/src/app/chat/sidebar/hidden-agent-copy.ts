@@ -185,6 +185,25 @@ const copy = {
     failed: 'فشل',
     running: 'قيد التشغيل',
     unread: 'غير مقروء'
+  },
+  ko: {
+    hiddenAgents: '숨겨진 에이전트',
+    hide: '채팅 목록에서 숨기기',
+    show: '표시',
+    showInChatList: '채팅 목록에 표시',
+    newChat: '이 에이전트로 새 채팅 시작',
+    manageAgent: '에이전트 보기 및 관리',
+    actions: '에이전트 작업',
+    hiddenNotMuted: '숨겨짐 (음소거 아님)',
+    hideDescription: '이 에이전트를 채팅 목록에서 숨기지만 검색에는 유지되며 작업은 계속 진행됩니다.',
+    notificationsContinue: '알림은 계속 수신됩니다.',
+    attentionExplanation: "승인이나 실패한 루틴 등 도움이 필요하면 '숨겨진 에이전트' 아래에 점이 표시됩니다.",
+    restoreExplanation: "채팅 목록 하단의 '숨겨진 에이전트'에서 언제든지 되돌릴 수 있습니다.",
+    approval: '승인 대기 중',
+    input: '입력 필요',
+    failed: '실패',
+    running: '실행 중',
+    unread: '읽지 않음'
   }
 } satisfies Record<BundledLocale, HiddenAgentCopy>
 

@@ -280,6 +280,37 @@ const copy = {
     configured: 'تم الإعداد',
     connected: 'متصل',
     disconnected: 'غير متصل'
+  },
+  ko: {
+    back: '채팅으로 돌아가기',
+    overview: '개요',
+    history: '이력',
+    openChat: '에이전트와 채팅하기',
+    behavior: '동작',
+    instructions: '지시사항',
+    channels: '채널',
+    viewHistory: '기록에서 모두 보기',
+    capabilities: '기능',
+    tools: '도구',
+    skills: '스킬',
+    connectors: '연결기 및 MCP',
+    memory: '메모리',
+    provider: '공급자',
+    connections: '연결',
+    voice: '음성',
+    model: '모델',
+    primary: '기본',
+    fallbacks: '대체 처리',
+    approvals: '접근',
+    approvalMode: '승인 방식',
+    recent: '최근 활동',
+    openAgent: '에이전트 열기',
+    openAgentDescription: '이 에이전트를 열어 개요를 확인하고 설정을 변경하세요.',
+    unavailable: '사용 불가',
+    retry: '재시도',
+    configured: '설정됨',
+    connected: '연결됨',
+    disconnected: '연결 끊김'
   }
 } satisfies Record<BundledLocale, Record<string, string>>
 

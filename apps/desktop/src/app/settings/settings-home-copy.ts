@@ -500,8 +500,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       },
       help: {
         title: 'المساعدة والخيارات المتقدمة',
-        description:
-          'التحديثات والأدلة والخيارات للمستخدمين المتقدمين. معظم الناس لا يحتاجون إلى الخيارات المتقدمة أبدًا.'
+        description: 'التحديثات والأدلة والخيارات للمستخدمين المتقدمين. معظم الناس لا يحتاجون إلى الخيارات المتقدمة أبدًا.'
       }
     },
     modelsRowLabel: 'النماذج والبدائل',
@@ -519,6 +518,59 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       about: 'إصدارك وكيفية الحصول على أحدث إصدار',
       documentation: 'الأدلة والإجابات على موقع Hermes',
       advanced: 'بدء التشغيل والحدود والاستيراد والتصدير وخيارات تقنية أخرى'
+    }
+  },
+  ko: {
+    description: {
+      firstVisit:
+        '모든 에이전트에 적용할 Hermes 동작을 설정합니다. 에이전트별 설정은 각 에이전트 페이지에서 변경합니다.',
+      dismissed:
+        '이 설정은 모든 에이전트에 적용됩니다. 사용할 모델과 연결할 제공업체는 에이전트별로 설정할 수 있습니다.'
+    },
+    agentSettingsLink: '에이전트 설정으로 이동',
+    banner: {
+      title: '이 설정은 모든 에이전트에 적용됩니다',
+      body: 'AI 모델, 지침, 도구, 작업 전 확인 기준은 각 에이전트 페이지에서 설정할 수 있습니다.',
+      dismiss: '확인',
+      agentSettings: '에이전트 설정으로 이동'
+    },
+    sections: {
+      account: {
+        title: '내 계정 및 데이터',
+        description: '로그인한 계정, 요금제, 사용량, 지난 채팅을 확인합니다.'
+      },
+      models: {
+        title: '모델',
+        description: '기본 모델, 대체 모델, 서브에이전트 및 제공업체 키를 선택합니다.'
+      },
+      look: {
+        title: '모양',
+        description: 'Hermes의 화면 표시와 알림 방식을 설정합니다.'
+      },
+      computers: {
+        title: '내 컴퓨터',
+        description: '에이전트가 실행되는 기기와 Hermes의 실행 상태를 확인합니다.'
+      },
+      help: {
+        title: '도움말 및 고급 설정',
+        description: '업데이트, 사용 안내, 고급 옵션을 확인합니다.'
+      }
+    },
+    modelsRowLabel: '모델 및 대체 모델',
+    rows: {
+      billing: 'Nous 계정, 플랜 및 청구 정보',
+      usage: '모델 및 에이전트별 AI 사용량',
+      sessions: '오래된 채팅 보관 및 새 채팅 시작 위치',
+      models: '메인 모델, 대체 모델 체인, 서브 에이전트 위임 및 보조 모델',
+      providers: '활성 에이전트가 AI 모델에 접근하기 위해 사용하는 계정 및 API 키 관리',
+      appearance: '밝은 테마, 어두운 테마, 글자 크기, 언어 및 배경',
+      notifications: 'Hermes가 필요로 할 때 알림과 사운드',
+      keybinds: '일반 동작에 할당된 키와 변경 방법',
+      gateway: '에이전트가 실행되는 컴퓨터와 추가 연결 방법',
+      system: '이 컴퓨터에서 Hermes가 잘 실행되는지 확인하고 문제를 해결합니다',
+      about: '현재 버전과 최신 버전으로 업데이트',
+      documentation: 'Hermes 웹사이트에서 제공하는 가이드와 답변',
+      advanced: '시작 설정, 제한 사항, 내보내기/가져오기 및 기타 기술 옵션'
     }
   }
 }

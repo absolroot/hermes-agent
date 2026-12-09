@@ -22,8 +22,7 @@ const COPY: Record<BundledLocale, AgentDirectoryCopy> = {
       title: 'Add section',
       name: 'Section name',
       create: 'Create section',
-      helper:
-        "Organize agents under a heading, like Clients. After you create it, use an agent's menu to move it here."
+      helper: "Organize agents under a heading, like Clients. After you create it, use an agent's menu to move it here."
     }
   },
   fr: {
@@ -117,6 +116,17 @@ const COPY: Record<BundledLocale, AgentDirectoryCopy> = {
       name: 'اسم القسم',
       create: 'إنشاء قسم',
       helper: 'نظّم الوكلاء تحت عنوان مثل العملاء. بعد إنشائه، استخدم قائمة الوكيل لنقله إلى هنا.'
+    }
+  },
+  ko: {
+    addSection: '섹션 추가',
+    importAgent: '파일에서 에이전트 가져오기…',
+    createAgent: '에이전트 만들기',
+    sectionDialog: {
+      title: '섹션 추가',
+      name: '섹션 이름',
+      create: '섹션 생성',
+      helper: '고객과 같은 제목 아래 에이전트를 정리하세요. 생성 후 에이전트 메뉴를 사용하여 여기에 이동시키세요.'
     }
   }
 }

@@ -19,30 +19,40 @@ describe('LanguageSwitcher', () => {
     vi.restoreAllMocks()
   })
 
-  it('persists language changes through display.language config', async () => {
-    const saveConfig = vi.fn().mockResolvedValue({ ok: true })
+  it('selects bundled Korean and restores it from display.language after remount', async () => {
     const latestConfig: HermesConfigRecord = { display: { language: 'en', skin: 'slate' } }
+    const saveConfig = vi.fn(async (patch: HermesConfigRecord) => {
+      Object.assign(latestConfig, patch)
+      return { ok: true }
+    })
 
     const configClient: I18nConfigClient = {
       getConfig: vi.fn().mockResolvedValue(latestConfig),
       saveConfig
     }
 
-    render(
+    const app = (
       <I18nProvider configClient={configClient}>
         <LanguageSwitcher />
       </I18nProvider>
     )
+    const { container, unmount } = render(app)
+    const root = container.ownerDocument.documentElement
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Switch language' }).hasAttribute('disabled')).toBe(false)
     })
 
     fireEvent.click(screen.getByRole('button', { name: 'Switch language' }))
-    fireEvent.click(screen.getByRole('option', { name: /日本語/i }))
+    fireEvent.click(screen.getByRole('option', { name: /한국어/ }))
 
     await waitFor(() => expect(saveConfig).toHaveBeenCalledTimes(1))
-    expect(saveConfig).toHaveBeenCalledWith({ display: { language: 'ja', skin: 'slate' } })
+    expect(saveConfig).toHaveBeenCalledWith({ display: { language: 'ko', skin: 'slate' } })
+    await waitFor(() => expect(root.lang).toBe('ko'))
+    unmount()
+    root.lang = 'en'
+    render(app)
+    await waitFor(() => expect(root.lang).toBe('ko'))
   })
 
   it('lists a registered language by endonym, renders its pack, and writes its id to display.language', async () => {

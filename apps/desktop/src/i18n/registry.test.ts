@@ -72,6 +72,24 @@ describe('registerAppLocale', () => {
     expect(de.common.cancel).not.toBe(TRANSLATIONS.en.common.cancel)
   })
 
+  it('lists bundled Korean once and falls back to Korean when its pack is removed', () => {
+    const dispose = registerAppLocale(
+      'ko',
+      {
+        endonym: '한국어',
+        translations: { common: { save: '팩 저장' } }
+      },
+      'backend'
+    )
+
+    expect(languageOptions().filter(option => option.id === 'ko')).toMatchObject([
+      { endonym: '한국어', source: 'bundled' }
+    ])
+    expect(resolveTranslations('ko').common.save).toBe('팩 저장')
+    dispose()
+    expect(resolveTranslations('ko').common.save).toBe('저장')
+  })
+
   it('lets a later source win per key and drops exactly its own layer on dispose', () => {
     const disposeBackend = registerAppLocale(
       'pl',
@@ -160,8 +178,9 @@ describe('languages + registry', () => {
     const options = languageOptions()
     const ids = options.map(option => option.id)
 
-    expect(ids.slice(0, 9)).toEqual(Object.keys(TRANSLATIONS))
-    expect(ids.slice(9)).toEqual(['he', 'pl'])
+    const bundledIds = Object.keys(TRANSLATIONS)
+    expect(ids.slice(0, bundledIds.length)).toEqual(bundledIds)
+    expect(ids.slice(bundledIds.length)).toEqual(['he', 'pl'])
     expect(options.find(option => option.id === 'pl')).toMatchObject({
       endonym: 'Polski',
       englishName: 'Polish',

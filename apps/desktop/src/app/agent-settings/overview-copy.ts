@@ -98,7 +98,7 @@ const en = {
   machineOffline: (machine: string) => `${machine} is offline. Its settings will show again once it reconnects.`,
   couldNotLoad: 'Couldn’t load',
   needsSetupSummary: (name: string, more: number) =>
-    more ? `${name} and ${more} more need setup` : `${name} needs setup`,
+    more ? `${name} and ${more} more need setup` : `${name} needs setup`
 }
 
 export type AgentOverviewCopy = typeof en
@@ -169,8 +169,7 @@ const copy = {
     turnAllOn: 'Tout activer',
     turnAllOff: 'Tout désactiver',
     undo: 'Annuler',
-    bulkDone: (count: number, on: boolean) =>
-      on ? `${count} activées` : `${count} désactivées`,
+    bulkDone: (count: number, on: boolean) => (on ? `${count} activées` : `${count} désactivées`),
     searchPlaceholder: (count: number, noun: string) => `Rechercher ${count} ${noun}`,
     on: 'Activé',
     off: 'Désactivé',
@@ -200,7 +199,7 @@ const copy = {
     machineOffline: (machine: string) => `${machine} est hors ligne. Ses réglages réapparaîtront dès sa reconnexion.`,
     couldNotLoad: 'Chargement impossible',
     needsSetupSummary: (name: string, more: number) =>
-      more ? `${name} et ${more} autres à configurer` : `${name} est à configurer`,
+      more ? `${name} et ${more} autres à configurer` : `${name} est à configurer`
   },
   de: {
     needsAttention: 'Braucht deine Aufmerksamkeit',
@@ -282,8 +281,7 @@ const copy = {
     instructionsLeaveDescription: 'Deine Änderungen an den Anweisungen gehen verloren.',
     keepEditing: 'Weiter bearbeiten',
     discardChanges: 'Änderungen verwerfen',
-    instructionsPageDescription:
-      'Systemanweisungen und Persönlichkeit dieses Agenten. Jeder neue Chat beginnt damit.',
+    instructionsPageDescription: 'Systemanweisungen und Persönlichkeit dieses Agenten. Jeder neue Chat beginnt damit.',
     generalPageDescription: 'Name, Ordner und Verwaltungsaktionen dieses Agenten.',
     workspacePageDescription: 'Wo dieser Agent arbeitet und wie sein Code läuft.',
     limitsPageDescription: 'Wo die Befehle dieses Agenten laufen und wie weit ein Lauf gehen kann.',
@@ -293,10 +291,11 @@ const copy = {
     deleteAgentDescription:
       'Dadurch werden der Agent und sein Ordner samt Chats, Gedächtnis und Skills gelöscht. Das lässt sich nicht rückgängig machen.',
     deleteAgent: 'Agent löschen',
-    machineOffline: (machine: string) => `${machine} ist offline. Die Einstellungen erscheinen wieder, sobald die Verbindung steht.`,
+    machineOffline: (machine: string) =>
+      `${machine} ist offline. Die Einstellungen erscheinen wieder, sobald die Verbindung steht.`,
     couldNotLoad: 'Konnte nicht geladen werden',
     needsSetupSummary: (name: string, more: number) =>
-      more ? `${name} und ${more} weitere müssen eingerichtet werden` : `${name} muss eingerichtet werden`,
+      more ? `${name} und ${more} weitere müssen eingerichtet werden` : `${name} muss eingerichtet werden`
   },
   es: {
     needsAttention: 'Necesita tu atención',
@@ -389,10 +388,11 @@ const copy = {
     deleteAgentDescription:
       'Esto elimina el agente y su carpeta, con sus chats, memoria y habilidades. No se puede deshacer.',
     deleteAgent: 'Eliminar agente',
-    machineOffline: (machine: string) => `${machine} está sin conexión. Sus ajustes volverán a mostrarse cuando se reconecte.`,
+    machineOffline: (machine: string) =>
+      `${machine} está sin conexión. Sus ajustes volverán a mostrarse cuando se reconecte.`,
     couldNotLoad: 'No se pudo cargar',
     needsSetupSummary: (name: string, more: number) =>
-      more ? `${name} y ${more} más necesitan configuración` : `${name} necesita configuración`,
+      more ? `${name} y ${more} más necesitan configuración` : `${name} necesita configuración`
   },
   ja: {
     needsAttention: '確認が必要です',
@@ -474,7 +474,8 @@ const copy = {
     instructionsLeaveDescription: '指示への変更は失われます。',
     keepEditing: '編集を続ける',
     discardChanges: '変更を破棄',
-    instructionsPageDescription: 'このエージェントのシステム指示とペルソナです。新しいチャットはすべてここから始まります。',
+    instructionsPageDescription:
+      'このエージェントのシステム指示とペルソナです。新しいチャットはすべてここから始まります。',
     generalPageDescription: 'このエージェントの名前、フォルダー、管理操作です。',
     workspacePageDescription: 'このエージェントが作業する場所とコードの実行方法です。',
     limitsPageDescription: 'このエージェントのコマンドが実行される場所と、実行の制限です。',
@@ -486,7 +487,7 @@ const copy = {
     machineOffline: (machine: string) => `${machine} はオフラインです。再接続すると設定が再び表示されます。`,
     couldNotLoad: '読み込めませんでした',
     needsSetupSummary: (name: string, more: number) =>
-      more ? `${name} ほか ${more} 件の設定が必要です` : `${name} の設定が必要です`,
+      more ? `${name} ほか ${more} 件の設定が必要です` : `${name} の設定が必要です`
   },
   zh: {
     needsAttention: '需要你关注',
@@ -579,8 +580,7 @@ const copy = {
     deleteAgent: '删除智能体',
     machineOffline: (machine: string) => `${machine} 已离线。重新连接后将再次显示其设置。`,
     couldNotLoad: '无法加载',
-    needsSetupSummary: (name: string, more: number) =>
-      more ? `${name} 及其他 ${more} 项需要设置` : `${name} 需要设置`,
+    needsSetupSummary: (name: string, more: number) => (more ? `${name} 及其他 ${more} 项需要设置` : `${name} 需要设置`)
   },
   'zh-hant': {
     needsAttention: '需要你關注',
@@ -673,9 +673,7 @@ const copy = {
     deleteAgent: '刪除智慧體',
     machineOffline: (machine: string) => `${machine} 已離線。重新連線後將再次顯示其設定。`,
     couldNotLoad: '無法載入',
-    needsSetupSummary: (name: string, more: number) =>
-      more ? `${name} 及其他 ${more} 項需要設定` : `${name} 需要設定`,
-
+    needsSetupSummary: (name: string, more: number) => (more ? `${name} 及其他 ${more} 項需要設定` : `${name} 需要設定`)
   },
   ru: {
     needsAttention: 'Требует вашего внимания',
@@ -764,13 +762,12 @@ const copy = {
     providersPageDescription: 'Учётные записи и ключи, которыми этот агент достигает моделей.',
     messagingPageDescription: 'Каналы, где вы можете общаться с этим агентом вне Hermes.',
     deleteAgentTitle: (name: string) => `Удалить ${name}?`,
-    deleteAgentDescription:
-      'Это удалит агента и его папку вместе с чатами, памятью и навыками. Отменить это нельзя.',
+    deleteAgentDescription: 'Это удалит агента и его папку вместе с чатами, памятью и навыками. Отменить это нельзя.',
     deleteAgent: 'Удалить агента',
     machineOffline: (machine: string) => `${machine} не в сети. Настройки снова появятся после переподключения.`,
     couldNotLoad: 'Не удалось загрузить',
     needsSetupSummary: (name: string, more: number) =>
-      more ? `${name} и ещё ${more} требуют настройки` : `${name} требует настройки`,
+      more ? `${name} и ещё ${more} требуют настройки` : `${name} требует настройки`
   },
   ar: {
     needsAttention: 'يحتاج إلى انتباهك',
@@ -864,7 +861,108 @@ const copy = {
     machineOffline: (machine: string) => `${machine} غير متصل. ستظهر إعداداته مجددًا عند إعادة الاتصال.`,
     couldNotLoad: 'تعذّر التحميل',
     needsSetupSummary: (name: string, more: number) =>
-      more ? `${name} و${more} أخرى تحتاج إلى إعداد` : `${name} يحتاج إلى إعداد`,
+      more ? `${name} و${more} أخرى تحتاج إلى إعداد` : `${name} يحتاج إلى إعداد`
+  },
+  ko: {
+    needsAttention: '주의 필요',
+    attentionNoProvider: 'AI 제공업체가 설정되지 않았습니다. 채팅을 시작하려면 추가하세요.',
+    attentionChatApp: (app: string) => `${app} 연결을 해제했습니다.`,
+    attentionRoutine: (name: string) => `${name}가 마지막 실행에서 실패했습니다.`,
+    fix: '수정',
+    whoItIs: '누구인지',
+    howItThinks: '모델 및 추론',
+    whatItCanUse: '사용할 수 있는 기능',
+    howItWorksOnItsOwn: '독립적으로 작동하는 방식',
+    advanced: '고급',
+    nameColor: '이름 및 색상',
+    instructions: '지시사항',
+    conversationStyle: '대화 스타일',
+    voice: '음성',
+    aiModel: 'AI 모델',
+    memory: '메모리',
+    memoryDescription: '채팅 간에 기억하는 내용',
+    usage: '사용량',
+    usageValue: (tokens: string) => `${tokens} 토큰`,
+    providers: 'AI 제공업체 및 키',
+    providersDescription: '모든 에이전트에서 공유됨',
+    openInSettings: '설정에서 열기',
+    moreSettings: '더 많은 설정',
+    noModels: '아직 사용할 수 있는 모델이 없습니다.',
+    settings: '설정',
+    connectedApps: '연결된 앱',
+    connectedAppsDescription: '구글 문서와 같이 읽거나 조작할 수 있는 앱',
+    skills: '스킬',
+    skillsDescription: '특정 작업을 수행할 때 따르는 지식과 노하우',
+    skillsValue: (on: number, total: number) => `${on} 중 ${total}`,
+    actions: '동작',
+    actionsDescription: '웹 검색이나 코드 실행과 같이 수행할 수 있는 작업',
+    actionsValue: (n: number) => `${n} 중`,
+    plugins: '플러그인',
+    pluginsDescription: 'Hermes 마켓에서 제공하는 추가 기능',
+    pluginsNone: '없음',
+    runsInApp: '앱 내에서 실행됨',
+    runsInAppHint: '여기서 변경하거나 제거하면 모든 에이전트에 적용됩니다.',
+    websiteLogins: '웹사이트 로그인',
+    websiteLoginsDescription: '내장 브라우저로 로그인할 수 있는 사이트',
+    chatApps: '채팅 앱',
+    chatAppsDescription: 'Telegram, Discord 또는 Slack에서 에이전트와 대화합니다.',
+    notSetUp: '설정하지 않음',
+    routines: '루틴',
+    routinesDescription: '일정 시간에 자동으로 실행되는 작업',
+    routinesValue: (n: number) => (n === 1 ? '1 루틴' : `${n} 루틴`),
+    routinesFailing: (n: number) => (n === 1 ? '1 개 실패' : `${n} 개 실패`),
+    askBeforeActing: '행동 전에 확인 요청',
+    askBeforeActingDescription: '먼저 사용자에게 확인을 요청할 때',
+    workspace: '작업 공간',
+    runtimeLimits: '실행 환경 및 제한',
+    sheetNameColorDescription: '이 에이전트의 외관과 이름입니다.',
+    sheetStyleDescription: '각 채팅에서 에이전트가 지니는 개성입니다.',
+    sheetModelDescription: '이 에이전트가 사고하는 모델입니다.',
+    sheetAskDescription: '이 에이전트가 행동하기 전에 사용자에게 확인하는 시점입니다.',
+    sheetCouldNotSave: '저장할 수 없습니다. 변경 사항이 되돌아갔습니다.',
+    tryAgain: '재시도',
+    defaultOption: '기본값',
+    failed: '실패',
+    findMore: '더 보기 찾기',
+    turnAllOn: '모두 켜기',
+    turnAllOff: '모두 끄기',
+    undo: '실행 취소',
+    bulkDone: (count: number, on: boolean) =>
+      on
+        ? count === 1
+          ? '1 개를 켰습니다.'
+          : `${count} 개를 켰습니다.`
+        : count === 1
+          ? '1 개를 끌었습니다.'
+          : `${count} 개를 끌었습니다.`,
+    searchPlaceholder: (count: number, noun: string) => `${count} ${noun} 검색`,
+    on: '켜짐',
+    off: '꺼짐',
+    needsKey: '키가 필요합니다.',
+    setUp: '설정하기',
+    noItems: '아직 항목이 없습니다.',
+    saveFailed: '저장할 수 없습니다. 스위치가 다시 꺼졌습니다.',
+    loadFailed: '이 목록을 불러올 수 없습니다.',
+    retry: '재시도',
+    memoryPageDescription: '이 에이전트가 채팅 사이에서 기억하는 내용입니다.',
+    browserPageDescription: '내장 브라우저에서 이 에이전트가 로그인할 수 있는 사이트입니다.',
+    instructionsLeaveTitle: '저장하지 않고 나가시겠습니까?',
+    instructionsLeaveDescription: '지시 사항에 대한 변경 사항이 손실됩니다.',
+    keepEditing: '편집 계속',
+    discardChanges: '변경 사항 버리기',
+    instructionsPageDescription: '이 에이전트의 시스템 프롬프트와 페르소나입니다. 모든 새 채팅은 여기서 시작됩니다.',
+    generalPageDescription: '이 에이전트의 이름, 폴더 및 관리 작업입니다.',
+    workspacePageDescription: '이 에이전트가 작업하는 곳과 코드가 실행되는 방식입니다.',
+    limitsPageDescription: '이 에이전트의 명령이 실행되는 곳과 실행이 얼마나 진행될 수 있는지입니다.',
+    providersPageDescription: '이 에이전트가 모델을 연결하기 위해 사용하는 계정과 키입니다.',
+    messagingPageDescription: 'Hermes 바깥에서 이 에이전트와 대화할 수 있는 채널입니다.',
+    deleteAgentTitle: (name: string) => `${name} 삭제하시겠습니까?`,
+    deleteAgentDescription: '에이전트와 해당 폴더, 채팅, 기억 및 스킬을 모두 삭제합니다.이 작업은 되돌릴 수 없습니다.',
+    deleteAgent: '에이전트 삭제',
+    machineOffline: (machine: string) => `${machine}이(가) 오프라인 상태입니다. 재연결되면 설정이 다시 표시됩니다.`,
+    couldNotLoad: '로딩 실패',
+    needsSetupSummary: (name: string, more: number) =>
+      more ? `${name} 및 ${more}개 더가 설정이 필요합니다.` : `${name}이(가) 설정이 필요합니다.`
   }
 } satisfies Record<BundledLocale, AgentOverviewCopy>
 

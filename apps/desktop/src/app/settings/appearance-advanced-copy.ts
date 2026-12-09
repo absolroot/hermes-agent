@@ -211,6 +211,24 @@ const COPY: Record<BundledLocale, AppearanceAdvancedCopy> = {
     timeline: ['الخط الزمني للمحادثة', 'أشرطة التنقل على الحافة اليمنى للمحادثة.'],
     pricing: ['أسعار النماذج', 'يعرض الأسعار لكل مليون رمز في منتقي النموذج.'],
     welcome: ['شاشة الترحيب', 'الشعار والتلميح في محادثة فارغة.']
+  },
+  ko: {
+    groups: { text: '텍스트', chat: '대화', layout: '레이아웃', device: '이 기기' },
+    interfaceScale: ['인터페이스 크기', '메뉴 및 컨트롤 크기를 조절합니다. Ctrl/Cmd +와 −도 작동합니다.'],
+    chatFont: ['채팅 글꼴', 'OpenDyslexic 등 가독성이 좋은 글꼴로 변경하세요.'],
+    textDirection: ['텍스트 방향', '각 단락의 첫 글자를 자동으로 따릅니다. 코드는 좌에서 우로 유지됩니다.'],
+    toolCalls: ['도구 호출', '간단: 원시 페이로드 숨김 / 기술적: 전체 입력 및 출력 표시'],
+    hideCodeDiffs: ['코드 diff 숨기기', '파일 수정을 추가/제거된 줄 요약 한 줄로 표시합니다.'],
+    linkPreviews: ['링크 미리보기', 'YouTube 및 X 등 사이트의 풍부한 임베드'],
+    reactions: ['메시지 리액션', '메시지에 양방향 이모지 탭백'],
+    vibeHearts: ['비브 하트', '감사 표현 시 떠오르는 하트'],
+    bubble: ['메시지 버블 투명도', '0%: 불투명, 100%: 테두리만 표시'],
+    collapseThinking: ['생각 과정 접기', '열기 전까지 Hermes의 추론을 숨겨두기'],
+    density: ['간격', '목록 및 사이드바에서 행이 차지하는 공간'],
+    readingWidth: ['읽기 너비', '대형 모니터에서 채팅 메시지와 입력창이 차지하는 너비'],
+    timeline: ['스레드 타임라인', '대화 오른쪽 가장자리에 표시되는 네비게이션 바'],
+    pricing: ['모델 가격', '모델 선택기에 매illion 토큰당 가격을 표시'],
+    welcome: ['시작 화면', '빈 채팅 화면에 표시되는 로고 및 프롬프트']
   }
 }
 
@@ -227,7 +245,8 @@ const READING_WIDTH_LABELS: Record<BundledLocale, { comfortable: string; wide: s
   zh: { comfortable: '舒适', wide: '宽屏', full: '全宽' },
   'zh-hant': { comfortable: '舒適', wide: '寬螢幕', full: '全寬' },
   ru: { comfortable: 'Обычная', wide: 'Широкая', full: 'Во всю ширину' },
-  ar: { comfortable: 'مريح', wide: 'واسع', full: 'كامل' }
+  ar: { comfortable: 'مريح', wide: 'واسع', full: 'كامل' },
+  ko: { comfortable: '보통', wide: '광대', full: '전체' }
 }
 
 export function readingWidthLabels(locale: string): { comfortable: string; wide: string; full: string } {

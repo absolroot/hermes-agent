@@ -55,10 +55,7 @@ export function MakeItYours() {
     activeArtwork && activeArtwork !== NO_ARTWORK && modeArtworks.includes(activeArtwork) ? activeArtwork : null
 
   // Stable order: "No background" always leads, followed by the mode's artworks without jumping on selection.
-  const orderedItems = useMemo<Array<Artwork | typeof NO_ARTWORK>>(
-    () => [NO_ARTWORK, ...modeArtworks],
-    [modeArtworks]
-  )
+  const orderedItems = useMemo<Array<Artwork | typeof NO_ARTWORK>>(() => [NO_ARTWORK, ...modeArtworks], [modeArtworks])
 
   const syncScrollEdges = useCallback(() => {
     const el = trackRef.current
@@ -180,7 +177,7 @@ export function MakeItYours() {
                   return (
                     <label className="discovery-artwork" data-artwork="none" key={NO_ARTWORK}>
                       <input
-                        aria-label="No background"
+                        aria-label={copy.artwork.none}
                         checked={noArtworkSelected}
                         className="sr-only"
                         name={`${group}-artwork`}
@@ -198,7 +195,7 @@ export function MakeItYours() {
                         </span>
                       )}
                       <span aria-hidden className="discovery-artwork-none-label">
-                        No background
+                        {copy.artwork.none}
                       </span>
                     </label>
                   )
@@ -232,7 +229,7 @@ export function MakeItYours() {
             </div>
             {scrollEdges.left && (
               <button
-                aria-label="Scroll backgrounds left"
+                aria-label={copy.artwork.previous}
                 className="discovery-artworks-nav"
                 data-dir="prev"
                 onClick={() => scrollTrack(-1)}
@@ -243,7 +240,7 @@ export function MakeItYours() {
             )}
             {scrollEdges.right && (
               <button
-                aria-label="Scroll backgrounds right"
+                aria-label={copy.artwork.next}
                 className="discovery-artworks-nav"
                 data-dir="next"
                 onClick={() => scrollTrack(1)}

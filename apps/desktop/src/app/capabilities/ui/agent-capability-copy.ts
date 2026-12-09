@@ -148,7 +148,8 @@ const COPY: Record<BundledLocale, AgentCapabilityCopy> = {
       onAgent: 'Sur cet agent',
       onAgentDesc: 'La copie de chaque plugin pour cet agent. En retirer un n’affecte pas les autres agents.',
       inApp: 'Dans l’application',
-      inAppDesc: 'Les plugins de bureau valent pour tous les agents à la fois. Activé ou retiré ici, le changement s’applique à tous.'
+      inAppDesc:
+        'Les plugins de bureau valent pour tous les agents à la fois. Activé ou retiré ici, le changement s’applique à tous.'
     }
   },
   de: {
@@ -197,7 +198,8 @@ const COPY: Record<BundledLocale, AgentCapabilityCopy> = {
       onAgent: 'Bei diesem Agenten',
       onAgentDesc: 'Die Kopie jedes Plugins für diesen Agenten. Entfernen betrifft keine anderen Agenten.',
       inApp: 'Läuft in der App',
-      inAppDesc: 'Desktop-Plugins gelten für alle Agenten zugleich. Was hier umgeschaltet oder entfernt wird, gilt für alle.'
+      inAppDesc:
+        'Desktop-Plugins gelten für alle Agenten zugleich. Was hier umgeschaltet oder entfernt wird, gilt für alle.'
     }
   },
   es: {
@@ -246,7 +248,8 @@ const COPY: Record<BundledLocale, AgentCapabilityCopy> = {
       onAgent: 'En este agente',
       onAgentDesc: 'La copia de cada plugin para este agente. Quitar uno no afecta a otros agentes.',
       inApp: 'Se ejecutan en la app',
-      inAppDesc: 'Los plugins de escritorio valen para todos los agentes a la vez. Cambiarlos o quitarlos aquí afecta a todos.'
+      inAppDesc:
+        'Los plugins de escritorio valen para todos los agentes a la vez. Cambiarlos o quitarlos aquí afecta a todos.'
     }
   },
   ja: {
@@ -295,7 +298,8 @@ const COPY: Record<BundledLocale, AgentCapabilityCopy> = {
       onAgent: 'このエージェント',
       onAgentDesc: '各プラグインのこのエージェント用コピー。削除しても他のエージェントには影響しません。',
       inApp: 'アプリで動作',
-      inAppDesc: 'デスクトッププラグインはすべてのエージェントに共通です。ここでの切り替えや削除はすべてに反映されます。'
+      inAppDesc:
+        'デスクトッププラグインはすべてのエージェントに共通です。ここでの切り替えや削除はすべてに反映されます。'
     }
   },
   zh: {
@@ -440,7 +444,8 @@ const COPY: Record<BundledLocale, AgentCapabilityCopy> = {
       onAgent: 'У этого агента',
       onAgentDesc: 'Копия каждого плагина для этого агента. Удаление здесь не затронет других агентов.',
       inApp: 'Работают в приложении',
-      inAppDesc: 'Плагины рабочего стола действуют для всех агентов сразу. Переключение или удаление здесь затрагивает всех.'
+      inAppDesc:
+        'Плагины рабочего стола действуют для всех агентов сразу. Переключение или удаление здесь затрагивает всех.'
     }
   },
   ar: {
@@ -490,6 +495,59 @@ const COPY: Record<BundledLocale, AgentCapabilityCopy> = {
       onAgentDesc: 'نسخة هذا الوكيل من كل إضافة. إزالة إحداها هنا لا تؤثر في الوكلاء الآخرين.',
       inApp: 'تعمل في التطبيق',
       inAppDesc: 'تعمل إضافات سطح المكتب لكل الوكلاء معًا. التبديل أو الإزالة من هنا يؤثر على الجميع.'
+    }
+  },
+  ko: {
+    showAll: count => `모든 ${count} 표시`,
+    moreTools: count => `+${count}개 더 보기`,
+    less: '적음',
+    notAdded: '이 에이전트에 추가되지 않음',
+    notAddedDesc: '카탈로그에는 있지만, 아직 이 에이전트에 없습니다.',
+    tools: {
+      summary: (toolsets, tools) =>
+        `${toolsets} ${toolsets === 1 ? 'toolset' : 'toolsets'} on · ${tools} ${tools === 1 ? 'tool' : 'tools'}. 에이전트가 사용하지 않아야 하는 항목은 끄세요.`,
+      bannerTitle: '카탈로그에 더 많은 도구 세트를 확인하세요',
+      bannerBody: '검색, 미디어, 데스크톱 제어 등. 모두 내장되어 있습니다.',
+      onDesc: '도구 세트는 해당 모든 도구를 한 번에 켜거나 끕니다.',
+      offDesc: (shown, total) =>
+        shown < total
+          ? `${shown} 중 ${total} 개 표시 중. 하나를 켜서 에이전트에 도구를 제공하세요.`
+          : '하나를 켜서 에이전트에 도구를 제공하세요.',
+      otherKeys: '기타'
+    },
+    skills: {
+      summary: count =>
+        `이 에이전트에 ${count} ${count === 1 ? 'skill' : 'skills'} 개 활성화됨. 에이전트가 사용하지 않아야 하는 항목은 끄세요.`,
+      bannerTitle: '이 에이전트에 새로운 전문성을 추가하세요',
+      bannerBody: count => `${count} 개의 준비된 스킬, 한 번 클릭으로 추가.`,
+      browse: '스킬 카탈로그 보기',
+      builtIn: '내장',
+      builtInDesc: (shown, total) =>
+        shown < total
+          ? `모든 에이전트에 기본 포함됨. ${shown} 중 ${total} 개 표시 중.`
+          : '모든 에이전트에 기본 포함됨.',
+      added: '카탈로그에서 추가됨',
+      addedDesc: '이 에이전트 전용으로 설치됨. 하나를 제거해도 다른 에이전트에는 영향이 없습니다.'
+    },
+    connectors: {
+      bannerTitle: '앱을 채팅으로 확장하세요',
+      bannerBody: '한 번 로그인하면 모든 에이전트에서 사용 가능합니다.',
+      browse: '앱 연결 및 MCP 서버 추가',
+      connected: '연결된 앱',
+      connectedDesc: '모든 에이전트에서 한 번 로그인. 에이전트가 사용하지 않아야 하는 항목은 끄세요.',
+      servers: 'MCP 서버',
+      serversDesc: '이 에이전트 전용으로 설치됨. 고유한 서버 주소 및 인수를 사용합니다.',
+      addServer: 'MCP 서버 추가'
+    },
+    plugins: {
+      bannerTitle: '플러그인으로 Hermes 확장하세요',
+      bannerBody: count => `Nous와 커뮤니티에서 ${count} 개의 플러그인.`,
+      browse: '플러그인 카탈로그 보기',
+      onAgent: '이 에이전트에 활성화됨',
+      onAgentDesc: '각 플러그인의 에이전트별 복사본. 하나를 제거해도 다른 에이전트에는 영향이 없습니다.',
+      inApp: '앱 내에서 실행됨',
+      inAppDesc:
+        '데스크톱 플러그인은 모든 에이전트에서 한 번에 작동합니다. 여기에서 변경하거나 제거하면 모두에 적용됩니다.'
     }
   }
 }

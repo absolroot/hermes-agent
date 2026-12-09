@@ -410,7 +410,55 @@ const ar: LibraryCopy = {
   imageUnavailable: 'الصورة غير متاحة'
 }
 
-const COPY: Record<BundledLocale, LibraryCopy> = { en, fr, de, es, ja, zh, 'zh-hant': zhHant, ru, ar }
+const COPY: Record<BundledLocale, LibraryCopy> = {
+  en,
+  fr,
+  de,
+  es,
+  ja,
+  zh,
+  'zh-hant': zhHant,
+  ru,
+  ar,
+  ko: {
+    summary: (items, time) => `${items} ${items === 1 ? 'item' : 'items'}${time ? ` · Updated ${time}` : ''}`,
+    tabs: { all: '전체', image: '이미지', file: '파일', link: '링크' },
+    search: { all: '라이브러리 검색', image: '이미지 검색', file: '파일 검색', link: '링크 검색' },
+    refresh: '새로고침',
+    refreshing: '새로고침 중',
+    viewAll: '전체 보기',
+    columns: { name: '이름', location: '위치', path: '경로', url: 'URL', chat: '대화' },
+    range: (start, end, total, tab) =>
+      `전체 ${total}개 ${{ all: 'items', image: 'images', file: 'files', link: 'links' }[tab]} 중 ${start}–${end}`,
+    pages: '페이지',
+    page: page => `페이지 ${page}`,
+    previousPage: '이전 페이지',
+    nextPage: '다음 페이지',
+    position: (index, total) => `${index} / ${total}`,
+    previousImage: '이전 이미지',
+    nextImage: '다음 이미지',
+    meta: { chat: '대화', created: '생성됨', path: '경로' },
+    copyPath: '경로 복사',
+    download: '다운로드',
+    openChat: '채팅 열기',
+    close: '닫기',
+    zoomIn: '확대',
+    zoomOut: '축소',
+    fit: '적합하게',
+    enlarge: '원본 크기 열기',
+    imageSource: (type, chat, when) => `${type} · “${chat}” 에서 · ${when}`,
+    thumbnails: '이미지',
+    emptyTitle: '여기에는 아직 항목이 없습니다',
+    emptyDescription: '최근 채팅에서 가져온 이미지, 파일 및 링크가 여기에 표시됩니다.',
+    noMatchesTitle: '일치하는 항목 없음',
+    noMatchesDescription: query => `“${query}”과 일치하는 항목이 없습니다.`,
+    errorTitle: '라이브러리를 로드할 수 없습니다.',
+    errorDescription: '채팅을 확인하지 못했습니다. 이전에 찾은 내용은 그대로 유지됩니다.',
+    retry: '재시도',
+    loading: '라이브러리를 로드 중입니다.',
+    imageUnavailable: '이미지를 사용할 수 없습니다.'
+  }
+}
 
 export function libraryCopy(locale: string): LibraryCopy {
   return COPY[isBundledLocale(locale) ? locale : 'en']

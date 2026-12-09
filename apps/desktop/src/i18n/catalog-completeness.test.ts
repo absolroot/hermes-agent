@@ -4,13 +4,16 @@ import { BUNDLED_LOCALES, TRANSLATIONS } from './catalog'
 import { deOverrides } from './de'
 import { esOverrides } from './es'
 import { frOverrides } from './fr'
+import { koOverrides } from './ko'
+import { enRedesign } from './redesign/en'
+import { koRedesign } from './redesign/ko'
 import type { BundledLocale } from './types'
 
 // Locales that shipped fully translated. They are `defineLocale` overlays like
 // ja/ru, so an English key added later falls back to English instead of
 // failing typecheck; these checks keep the translated copy structurally sound.
-const COMPLETE_LOCALES = ['fr', 'de', 'es'] as const satisfies readonly BundledLocale[]
-const completeOverrides = { fr: frOverrides, de: deOverrides, es: esOverrides }
+const COMPLETE_LOCALES = ['fr', 'de', 'es', 'ko'] as const satisfies readonly BundledLocale[]
+const completeOverrides = { fr: frOverrides, de: deOverrides, es: esOverrides, ko: koOverrides }
 
 type Leaf = { path: string; value: unknown }
 
@@ -41,7 +44,7 @@ const catalogLeaves = (locale: BundledLocale) =>
 
 const english = catalogLeaves('en')
 
-it.each(['de', 'es', 'fr', 'ja', 'ru', 'zh', 'zh-hant', 'ar'] as const)(
+it.each(['de', 'es', 'fr', 'ja', 'ru', 'zh', 'zh-hant', 'ar', 'ko'] as const)(
   '%s renders localized retirement copy instead of English fallback',
   locale => {
     expect(TRANSLATIONS[locale].updates.discontinuedTitle).not.toBe(TRANSLATIONS.en.updates.discontinuedTitle)
@@ -66,7 +69,9 @@ describe.each(COMPLETE_LOCALES)('%s desktop catalog', locale => {
   const catalog = catalogLeaves(locale)
 
   it('keeps Updates copy in the locale overlay rather than falling back to English', () => {
-    expect(Object.keys(completeOverrides[locale].updates).sort()).toEqual(Object.keys(TRANSLATIONS.en.updates).sort())
+    expect(Object.keys(completeOverrides[locale].updates ?? {}).sort()).toEqual(
+      Object.keys(TRANSLATIONS.en.updates).sort()
+    )
   })
 
   it('covers exactly the English key set with matching value kinds', () => {
@@ -111,4 +116,28 @@ describe.each(COMPLETE_LOCALES)('%s desktop catalog', locale => {
       }
     }
   })
+})
+
+it('keeps the Korean override key set aligned with English before fallback', () => {
+  const ownKeys = leaves(koOverrides)
+    .map(leaf => leaf.path)
+    .filter(path => !path.startsWith('intro.'))
+  expect(ownKeys.sort()).toEqual([...english.keys()].sort())
+})
+
+it('keeps Korean redesign-specific copy aligned with the English overlay', () => {
+  const expected = new Map(leaves(enRedesign).map(({ path, value }) => [path, value]))
+  const translated = new Map(leaves(koRedesign).map(({ path, value }) => [path, value]))
+  expect([...translated.keys()].sort()).toEqual([...expected.keys()].sort())
+
+  for (const [path, value] of expected) {
+    const korean = translated.get(path)
+    expect(kindOf(korean), path).toBe(kindOf(value))
+    if (Array.isArray(value)) {
+      expect(korean, path).toHaveLength(value.length)
+    }
+    if (typeof value === 'function' && typeof korean === 'function') {
+      expect(korean.length, path).toBe(value.length)
+    }
+  }
 })

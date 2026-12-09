@@ -544,7 +544,70 @@ const ar: DiscoveryCopy = {
   formerlyLine: classic => `سابقًا ${classic}`
 }
 
-const COPY: Record<BundledLocale, DiscoveryCopy> = { en, fr, de, es, ja, zh, 'zh-hant': zhHant, ru, ar }
+const COPY: Record<BundledLocale, DiscoveryCopy> = {
+  en,
+  fr,
+  de,
+  es,
+  ja,
+  zh,
+  'zh-hant': zhHant,
+  ru,
+  ar,
+  ko: {
+    classicNames: {
+      sessions: '세션',
+      profiles: '프로필',
+      artifacts: '아티팩트',
+      cron: '예약 작업',
+      gateways: '게이트웨이'
+    },
+    tray: {
+      title: '알림',
+      heading: '알림 및 업데이트',
+      unseen: '새로운 알림',
+      empty: '현재 새로운 알림이 없습니다.',
+      newBadge: '새로',
+      markAllRead: '전체 읽음 표시',
+      dismiss: '닫기',
+      footnote: '알림은 사용자가 지우기 전까지 여기에 유지됩니다.',
+      openIntroduction: '소개 열기'
+    },
+    renameItem: {
+      title: 'Hermes의 새로운 디자인',
+      description: '새로운 이름과 작업이 저장된 위치를 확인하세요.',
+      action: '열기'
+    },
+    updateItem: { title: '업데이트 사용 가능', description: '준비되면 설치하세요.', action: '업데이트' },
+    routineResult: { description: (agent, when) => `${agent} · 완료 ${when}`, action: '열기' },
+    newVersion: {
+      eyebrow: '업데이트 준비됨',
+      title: 'Hermes의 새 버전이 준비되었습니다.',
+      description: '새 채팅을 시작할 때 로드되며, 현재 작업은 모두 보존됩니다.',
+      notice: '새 Hermes 버전이 준비되었습니다. 새 채팅을 시작할 때 로드됩니다.',
+      refresh: '지금 새로고침',
+      later: '나중에'
+    },
+    renameSplash: {
+      eyebrow: '환영합니다 / 무엇이 이동했습니다',
+      title: 'Hermes의 새로운 디자인',
+      subtitle: '새로운 이름, 익숙한 개념. 행을 선택하여 새로운 위치를 확인하세요.',
+      listLabel: '이름이 변경된 항목',
+      renamed: (classic, current) => `${classic}, 이제 ${current}`,
+      lines: {
+        chats: '각 채팅은 해당 채팅을 실행한 에이전트 아래에 위치합니다.',
+        agents: '설정과 기억을 갖춘 전문가 에이전트들',
+        library: '에이전트들이 생성한 모든 항목',
+        routines: '일정 시간에 자동으로 실행되는 작업',
+        machines: '에이전트들이 실행되는 위치'
+      },
+      atLeast: count => `${count}+`,
+      footnote: '탐색 항목을 클릭하거나 Esc를 눌러 닫습니다. 알림에서 다시 열 수 있습니다.',
+      done: '일하러 가자'
+    },
+    formerlyLine: classic => `이전에는 ${classic}`
+  }
+}
 
 export function discoveryCopy(locale: string): DiscoveryCopy {
   return COPY[isBundledLocale(locale) ? locale : 'en']

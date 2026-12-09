@@ -46,6 +46,11 @@ const copy = {
     newSessionIn: 'محادثة جديدة مع',
     blank: 'بدء محادثة فارغة',
     blankHint: 'يستخدم الوكيل الافتراضي على هذا الجهاز.'
+  },
+  ko: {
+    newSessionIn: '새 채팅을 시작합니다.',
+    blank: '빈 채팅 시작',
+    blankHint: '이 기기에서 기본 에이전트를 사용합니다.'
   }
 } satisfies Record<BundledLocale, { newSessionIn: string; blank: string; blankHint: string }>
 

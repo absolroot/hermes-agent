@@ -454,8 +454,7 @@ const COPY: Record<BundledLocale, SettingsPagesCopy> = {
     },
     intro: {
       account: 'Nous アカウント：プラン、クレジット、支払い。サインインしたどのデバイスでも同じです。',
-      gateways:
-        'エージェントが動く場所と、Hermes が接続できるマシン。エージェントは接続したマシンから検出されます。',
+      gateways: 'エージェントが動く場所と、Hermes が接続できるマシン。エージェントは接続したマシンから検出されます。',
       sessions: 'すべてのエージェントのチャット履歴と、新しいチャットの開始場所。',
       about: 'このアプリとマシンのバージョン情報。'
     },
@@ -701,7 +700,8 @@ const COPY: Record<BundledLocale, SettingsPagesCopy> = {
     },
     intro: {
       account: 'Ваш аккаунт Nous: тариф, кредиты и оплата. Одинаков на всех устройствах, где вы вошли.',
-      gateways: 'Где работают ваши агенты и какие компьютеры доступны Hermes. Агенты обнаруживаются на подключённых вами компьютерах.',
+      gateways:
+        'Где работают ваши агенты и какие компьютеры доступны Hermes. Агенты обнаруживаются на подключённых вами компьютерах.',
       sessions: 'История чатов и место, где начинаются новые чаты, для всех агентов.',
       about: 'Версии этого приложения и ваших компьютеров.'
     },
@@ -848,6 +848,96 @@ const COPY: Record<BundledLocale, SettingsPagesCopy> = {
       export: 'تصدير',
       import: 'استيراد',
       reset: 'إعادة الضبط…'
+    }
+  },
+  ko: {
+    archive: '보관',
+    newSessions: '새 채팅',
+    version: '버전',
+    hostIntro: {
+      notifications: {
+        browser: '탭이 배경으로 전환되어 있더라도 Hermes가 필요로 할 때 이 브라우저에서 알림을 받습니다',
+        device: '앱이 배경으로 전환되어 있더라도 Hermes가 필요로 할 때 이 컴퓨터에서 알림을 받습니다'
+      },
+      keybinds: {
+        browser: '이 브라우저에 할당된 키 바인딩. 단축키를 클릭하여 변경할 수 있습니다',
+        device: '이 컴퓨터에 할당된 키 바인딩. 단축키를 클릭하여 변경할 수 있습니다'
+      }
+    },
+    savedHere: { browser: '이 브라우저에 저장됨', device: '이 컴퓨터에 저장됨' },
+    archiveChats: {
+      period: '보관 기준',
+      off: '안 함',
+      afterDays: days => (days === 1 ? '1 일 후' : `${days} 일 후`),
+      archived: '보관된 대화',
+      archivedDesc: '보관된 채팅을 복원하거나 영구적으로 삭제합니다',
+      view: '보관된 채팅 보기',
+      hide: '보관된 채팅 숨기기'
+    },
+    intro: {
+      account: 'Nous 계정: 플랜, 크레딧 및 결제. 모든 로그인 기기에서 동일하게 적용됩니다',
+      gateways:
+        '에이전트가 실행되는 위치와 Hermes가 접근할 수 있는 기기. 에이전트는 연결된 기기에서 자동으로 발견됩니다',
+      sessions: '모든 에이전트 간의 채팅 기록과 새 채팅이 시작되는 위치',
+      about: '이 앱과 기기에 대한 버전 세부 정보'
+    },
+    gateway: {
+      connectionMode: '연결 방식',
+      thisHost: '이 머신',
+      saved: '저장된 연결',
+      savedDesc: '이 앱이 접근할 수 있는 모든 Hermes 실행 기기',
+      manage: '관리',
+      advancedDesc: '원격 업데이트, 시작 설정 및 진단',
+      agents: count => (count === 1 ? '1 개의 에이전트' : `${count} 개의 에이전트`)
+    },
+    about: {
+      app: '데스크톱 앱',
+      agentThisComputer: 'Hermes 에이전트 (이 컴퓨터)',
+      connectedMachine: '연결된 기기',
+      whatsNew: '새로운 기능',
+      checkForUpdates: '업데이트 확인',
+      detailsDesc: '빌드, 실행 및 설치 세부 정보'
+    },
+    keybinds: {
+      bindings: '키 바인딩',
+      all: '모든 단축키',
+      allDesc: '편집 가능한 전체 단축키 목록입니다.',
+      reset: '단축키를 기본값으로 초기화'
+    },
+    notifications: {
+      advancedDesc: '드문 알림',
+      browserAlerts: '브라우저 알림',
+      completionSound: '완료음'
+    },
+    account: { planCredits: '플랜 및 크레딧' },
+    schedules: { scheduled: '예약됨', scheduledDesc: '각 실행은 새로 시작되며, 원하는 위치에 게시됩니다.' },
+    model: {
+      fallbacks: '대체 모델',
+      fallbacksDesc: '주요 모델이 실패하거나 속도 제한에 부딪히면 백업 제공업체와 모델 쌍을 순서대로 시도합니다.'
+    },
+    providers: { addKey: '키 추가' },
+    messaging: {
+      channels: '채널',
+      channelsDesc: '여기에 전송된 메시지는 해당 에이전트에 도달합니다.',
+      addChannel: '채널 추가',
+      manage: '관리',
+      reconnect: '재연결'
+    },
+    vault: {
+      credentials: '저장된 자격 증명',
+      credentialsDesc: '로그인, 카드 및 주소는 암호화되어 저장됩니다. 모델은 비밀번호를 절대 보지 못합니다.',
+      managers: '비밀번호 관리자',
+      managersDesc: '세션당 한 번만 잠금을 해제하여 에이전트가 이를 사용할 수 있게 합니다.',
+      offline: 'Hermes가 오프라인 상태입니다. 재연결되면 저장된 자격 증명들이 표시됩니다.'
+    },
+    configuration: {
+      title: '설정',
+      exportDesc: '이 에이전트의 설정을 JSON 파일로 다운로드합니다.',
+      importDesc: '이전에 내보낸 JSON 파일로 설정을 대체합니다.',
+      resetDesc: '모든 설정을 Hermes 기본값으로 되돌립니다.이 작업은 되돌릴 수 없습니다.',
+      export: '내보내기',
+      import: '내보내기',
+      reset: '초기화…'
     }
   }
 }

@@ -21,6 +21,7 @@ import { enRedesign } from './en'
 import { esRedesign } from './es'
 import { frRedesign } from './fr'
 import { jaRedesign } from './ja'
+import { koRedesign } from './ko'
 import { ruRedesign } from './ru'
 import type { RedesignOverlay } from './types'
 import { zhRedesign } from './zh'
@@ -33,6 +34,7 @@ export const REDESIGN_OVERLAYS: Record<BundledLocale, RedesignOverlay> = {
   zh: zhRedesign,
   'zh-hant': zhHantRedesign,
   ja: jaRedesign,
+  ko: koRedesign,
   ar: arRedesign,
   ru: ruRedesign,
   fr: frRedesign,

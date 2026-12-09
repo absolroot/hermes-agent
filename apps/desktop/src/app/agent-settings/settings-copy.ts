@@ -326,6 +326,40 @@ const copy = {
       workspace: 'مكان عمل هذا الوكيل وكيفية تشغيل شفرته.',
       limits: 'مكان تنفيذ أوامر هذا الوكيل وحدود كل تشغيل.'
     }
+  },
+  ko: {
+    general: '일반',
+    access: '접근',
+    runtime: '런타임',
+    limits: '실행 환경 및 제한',
+    browser: '브라우저 및 로그인',
+    providers: '제공업체 및 키',
+    safety: '안전 및 승인',
+    invalid: '이 설정은 해당 에이전트에 포함되지 않습니다. 아래 섹션 중 하나를 선택하세요.',
+    soulDescription: '일반 텍스트 또는 Markdown. 변경 사항은 새 채팅부터 적용됩니다.',
+    characters: '문자 수',
+    voiceGroups: { conversation: '대화', listening: '듣는 중', speaking: '말하는 중' },
+    voiceAdvancedDescription: '녹음, 전사 및 제공업체 옵션',
+    voiceModeDescription:
+      '연결형: 음성-텍스트 변환 → 에이전트 → 텍스트-음성 변환. GPT-Live: 에이전트에게 실제 작업을 직접 부여하는 실시간 음성 모델.',
+    descriptions: {
+      general: '이 에이전트의 이름, 색상 및 실행 위치를 지정합니다.',
+      instructions: '이 에이전트의 시스템 프롬프트와 페르소나입니다. 모든 새 채팅은 여기서 시작됩니다.',
+      model: '이 에이전트가 사용하는 모델과 하나 실패했을 때의 동작을 설정합니다.',
+      chat: '이 에이전트가 사용자와 대화하는 방식과 전달받은 내용을 처리하는 방법을 설정합니다.',
+      memory: '이 에이전트가 채팅 간에 기억하는 내용과 긴 채팅을 처리하는 방식을 설정합니다.',
+      voice: '이 에이전트가 듣고 응답하는 방식을 설정합니다.',
+      tools: '이 에이전트가 사용하지 않아야 하는 도구들을 끄세요.',
+      skills: '이 에이전트가 사용할 수 있는 스킬을 선택하세요.',
+      plugins: '이 에이전트에 설치된 플러그인입니다.',
+      messaging: 'Hermes 바깥에서 이 에이전트와 대화할 수 있는 채널입니다.',
+      schedules: '이 에이전트가 일정마다 실행하는 작업과 결과를 전송하는 위치를 설정합니다.',
+      safety: '이 에이전트가 먼저 질문하는 시점과 볼 수 있으며 도달할 수 있는 범위를 설정합니다.',
+      browser: '이 에이전트가 사용할 수 있는 저장된 로그인 정보와 브라우저 동작 방식을 설정합니다.',
+      providers: '이 에이전트가 모델을 연결하기 위해 사용하는 계정과 키입니다.',
+      workspace: '이 에이전트가 작업하는 곳과 코드가 실행되는 방식입니다.',
+      limits: '이 에이전트의 명령이 실행되는 곳과 실행이 얼마나 진행될 수 있는지입니다.'
+    }
   }
 } satisfies Record<BundledLocale, EditorCopy>
 
@@ -338,7 +372,8 @@ const duplicate = {
   zh: '复制',
   'zh-hant': '複製',
   ru: 'Дублировать',
-  ar: 'تكرار'
+  ar: 'تكرار',
+  ko: '복제'
 } satisfies Record<BundledLocale, string>
 
 interface GeneralCopy {
@@ -548,8 +583,28 @@ const general = {
     editKeys: 'تعديل المفاتيح',
     defaultAgent: 'الوكيل الافتراضي',
     defaultAgentDescription: 'يُستخدم في المحادثات الجديدة عندما لا تختار وكيلًا.',
+    isDefaultAgentDescription: 'يُستخدم في المحادثات الجديدة عندما لا تختار وكيلًا. لتغييره، اجعل وكيلًا آخر هو الافتراضي.'
+  },
+  ko: {
+    identity: '정체성',
+    nameDescription: '에이전트 목록 및 채팅 헤더에 표시됩니다.',
+    profile: '파일',
+    folder: '에이전트 폴더',
+    folderDescription: '이 에이전트의 설정, SOUL.md 및 메모리가 저장된 위치입니다.',
+    manage: '관리',
+    duplicateDescription: '이 에이전트의 복사본으로 새 에이전트를 시작합니다.',
+    deleteTitle: '에이전트 삭제',
+    deleteDescription: '이 에이전트와 설정을 영구적으로 제거합니다.',
+    color: '색상',
+    colorDescription: '목록에서 이 에이전트를 색상으로 표시합니다.',
+    colorSwatch: '색상',
+    envKeys: '환경 변수 키',
+    envKeysDescription: '이 에이전트의 .env 파일에 있는 변수 및 API 키입니다.',
+    editKeys: '키 편집',
+    defaultAgent: '기본 에이전트',
+    defaultAgentDescription: '에이전트를 선택하지 않을 때 새 채팅에 사용됩니다.',
     isDefaultAgentDescription:
-      'يُستخدم في المحادثات الجديدة عندما لا تختار وكيلًا. لتغييره، اجعل وكيلًا آخر هو الافتراضي.'
+      '에이전트를 선택하지 않을 때 새 채팅에 사용됩니다. 변경하려면 다른 에이전트를 기본값으로 설정하세요.'
   }
 } satisfies Record<BundledLocale, GeneralCopy>
 

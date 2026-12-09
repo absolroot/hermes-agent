@@ -11,6 +11,7 @@ import { en } from './en'
 import { esOverrides } from './es'
 import { frOverrides } from './fr'
 import { jaOverrides } from './ja'
+import { koOverrides } from './ko'
 import knownGaps from './overlay-gaps.json'
 import { ruOverrides } from './ru'
 import type { BundledLocale } from './types'
@@ -31,7 +32,8 @@ const OVERLAYS = {
   ja: jaOverrides,
   ru: ruOverrides,
   zh: zhOverrides,
-  'zh-hant': zhHantOverrides
+  'zh-hant': zhHantOverrides,
+  ko: koOverrides
 } satisfies Record<Exclude<BundledLocale, 'en'>, TranslationOverrides>
 
 // `intro` is display-only; intro.test.tsx covers its translated rotation.
